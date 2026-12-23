@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * NEWTOZ Kids interaction-state variants (src/shared/components/kids).
+ * Each one applies on the real interaction and on a matching
+ * data-preview-state attribute, so the component preview page can show a
+ * state statically without duplicating the class list.
+ */
+@custom-variant kids-hover {
+  &[data-preview-state="hover"] {
+    @slot;
+  }
+  @media (hover: hover) {
+    &:hover:not(:disabled):not([aria-disabled="true"]) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant kids-pressed {
+  &[data-preview-state="pressed"] {
+    @slot;
+  }
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    @slot;
+  }
+}
+
+@custom-variant kids-focus {
+  &[data-preview-state="focus"] {
+    @slot;
+  }
+  &:focus-visible {
+    @slot;
+  }
+}
+
+/*
+ * Design tokens: copied from the NEWTOZ frontend (newtoz-frontend/src/app/globals.css).
+ * Keep these in sync with the main app; do not add new brand colours here
+ * until LT012 approves them.
+ */
+@theme {
+  --color-primary: #173765;
+  --color-primary-hover: #102A50;
+  --color-primary-soft: #EDF6FC;
+  --color-primary-soft-border: #C4E4F8;
+  --color-secondary: #65B9F2;
+  --color-secondary-hover: #287CB3;
+  --color-accent: #F4C15D;
+  --color-accent-hover: #805610;
+  --color-accent-pressed: #E5AD40;
+  --color-accent-soft: #FFF7E6;
+  --color-background: #F7FAFD;
+  --color-foreground: #173765;
+  --color-surface: #FFFFFF;
+  --color-muted: #4B6078;
+  --color-border: #DCE7F0;
+  --color-border-strong: #BBCDDD;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-danger: #DC2626;
+}
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #0B1C34;
+  --color-foreground: #F7FAFD;
+  --color-surface: #102A50;
+  --color-muted: #B9C9DA;
+  --color-border: #294A72;
+  --color-border-strong: #436181;
+  --color-primary-soft: #102A50;
+  --color-primary-soft-border: #294A72;
+  --color-secondary-hover: #65B9F2;
+  --color-accent-soft: #263A55;
+  --color-danger: #F87171;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-secondary-hover);
+  outline-offset: 3px;
+}

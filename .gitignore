@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Playwright
+playwright-report/
+test-results/
+
+# Environment and OS files
+.env*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Local logs, coverage and deployment output
+*.log
+coverage/
+.vercel/
+
+# Local editor and agent settings
+.idea/
+.vscode/
+.codex/
+.agents/
+.aws/
