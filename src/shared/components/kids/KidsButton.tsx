@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { useKidsTapFeedback } from "./KidsAudioProvider";
@@ -143,6 +144,55 @@ export const KidsButton = React.forwardRef<HTMLButtonElement, KidsButtonProps>(
   }
 );
 KidsButton.displayName = "KidsButton";
+
+export interface KidsLinkButtonProps
+  extends Omit<React.ComponentProps<typeof Link>, "children">,
+    Omit<VariantProps<typeof kidsButtonVariants>, "fullWidth"> {
+  /** Accessible name and spoken prompt. Shown as text unless iconOnly is set. */
+  label: string;
+  icon?: React.ReactNode;
+  /** Show only the icon (76 px square); the label stays as the accessible name. */
+  iconOnly?: boolean;
+  voicePrompt?: string;
+}
+
+/**
+ * A link that looks and responds like a KidsButton (e.g. Home, Back home).
+ * Navigation must stay a real link so it works with the keyboard, middle-click
+ * and the browser's back button.
+ */
+export function KidsLinkButton({
+  label,
+  icon,
+  iconOnly = false,
+  voicePrompt,
+  variant,
+  size,
+  shape,
+  className,
+  onClick,
+  ...props
+}: KidsLinkButtonProps) {
+  const tapFeedback = useKidsTapFeedback();
+  return (
+    <Link
+      aria-label={iconOnly ? label : undefined}
+      className={cn(kidsButtonVariants({ variant, size: iconOnly ? "icon" : size, shape }), className)}
+      onClick={(event) => {
+        tapFeedback(voicePrompt ?? label);
+        onClick?.(event);
+      }}
+      {...props}
+    >
+      {icon && (
+        <span aria-hidden="true" className="inline-flex shrink-0 items-center justify-center">
+          {icon}
+        </span>
+      )}
+      {!iconOnly && <span className="min-w-0 break-words">{label}</span>}
+    </Link>
+  );
+}
 
 export interface KidsIconButtonProps
   extends Omit<KidsButtonProps, "size" | "icon" | "iconPosition" | "children" | "fullWidth"> {
