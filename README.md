@@ -14,7 +14,7 @@ Use Node.js 24 LTS and npm. No environment variables or backend services are req
 
 ```bash
 npm ci
-npm run dev        # http://localhost:3000 (the component preview page)
+npm run dev        # http://localhost:3000 (Newtoz Kids landing page)
 ```
 
 If port 3000 is busy, open the URL printed by Next.js. Production builds need
@@ -22,7 +22,7 @@ internet access to download Plus Jakarta Sans through `next/font/google`.
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Start the dev server with the preview page on `/` |
+| `npm run dev` | Start the dev server (landing page on `/`, component preview on `/ui-library`) |
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint (Next.js core-web-vitals + TypeScript rules) |
@@ -34,6 +34,17 @@ To use Playwright's own browser instead, run `npx playwright install chromium` a
 Tests start a dedicated server on port 3100 and fail if that port is occupied.
 Stop any existing dev server for this project before running tests (Next.js uses a dev lock).
 Alternatively, set `TEST_BASE_URL` to this project's running server URL to test it directly.
+
+## Pages
+
+| Route | Page |
+|---|---|
+| `/` | Landing page (LT008-D04): Tozy welcome and the Watch, Read, Play, Sing, Colour cards |
+| `/watch`, `/read`, `/play`, `/sing`, `/colour` | "Coming soon" placeholders until each section is built (LT008-D06 onwards) |
+| `/parents` | Parents area behind a parent gate (sound setting; time limit and language coming soon) |
+| `/ui-library` | Component library preview (LT008-D03) |
+
+Every page uses the same layout: Home top-left, sound toggle and a small Parents button top-right.
 
 ## Folder structure
 
