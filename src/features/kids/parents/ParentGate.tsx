@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import { TozyMascot } from "@/features/kids/tozy/TozyMascot";
 import { House, Volume2 } from "lucide-react";
 import { KidsIconButton, KidsLinkButton, useKidsAudio } from "@/shared/components/kids";
 
@@ -47,7 +47,7 @@ export function ParentGate({ onPass }: { onPass: () => void }) {
     <div className="mx-auto flex max-w-2xl flex-col gap-8 pt-2">
       {/* Child-facing part: picture, big short text, voice, and a big way home. */}
       <section aria-label="For children" className="flex flex-col items-center gap-5 text-center">
-        <Image src="/images/tozy_peek_mascot.png" alt="" width={512} height={366} className="h-auto w-32 sm:w-40" />
+        <TozyMascot className="w-32 sm:w-40" />
         <div className="flex items-center gap-4">
           <p className="text-2xl font-extrabold leading-tight sm:text-3xl">Ask a grown-up!</p>
           <KidsIconButton

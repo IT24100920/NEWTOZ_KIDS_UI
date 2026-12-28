@@ -17,8 +17,8 @@ import { TozyWelcome } from "./TozyWelcome";
 export function KidsLandingPage() {
   return (
     <KidsPageShell isHome>
-      <div className="space-y-10 sm:space-y-12">
-        <section aria-label="Welcome" className="pt-2">
+      <div className="space-y-10 sm:space-y-12 kids-short:space-y-5">
+        <section aria-label="Welcome" className="pt-2 kids-short:pt-0">
           <TozyWelcome
             title="Hi, I'm Tozy!"
             subtitle="What shall we do today?"

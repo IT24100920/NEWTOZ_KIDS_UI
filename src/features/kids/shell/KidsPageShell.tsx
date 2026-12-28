@@ -22,7 +22,7 @@ export interface KidsPageShellProps {
 export function KidsPageShell({ children, isHome = false, showParentsButton = true }: KidsPageShellProps) {
   return (
     <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-background text-foreground">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8 kids-short:py-2">
         <KidsLinkButton
           href="/"
           label="Home"
@@ -43,7 +43,7 @@ export function KidsPageShell({ children, isHome = false, showParentsButton = tr
           )}
         </div>
       </header>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-2 sm:px-6 lg:px-8">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-2 sm:px-6 lg:px-8 kids-short:pb-10 kids-short:pt-0">{children}</main>
     </div>
   );
 }
