@@ -137,7 +137,7 @@ export function KidsActivityCard({
           </span>
         )}
         <span className="flex min-w-0 flex-col">
-          <span className="break-words text-xl font-extrabold leading-tight sm:text-2xl">{title}</span>
+          <span className="break-words text-xl font-extrabold leading-tight sm:text-2xl kids-short:text-lg">{title}</span>
           {description && (
             <span className="mt-0.5 line-clamp-2 text-base font-semibold leading-snug text-muted">
               {description}
@@ -187,7 +187,7 @@ export function KidsActivityCard({
 const gridColumns = {
   3: "@2xl:grid-cols-3",
   4: "@2xl:grid-cols-3 @4xl:grid-cols-4",
-  5: "@2xl:grid-cols-3 @4xl:grid-cols-5",
+  5: "@2xl:grid-cols-3 @4xl:grid-cols-5 kids-short:@xl:grid-cols-5 kids-short:gap-3",
 } as const;
 
 export interface KidsCardGridProps {

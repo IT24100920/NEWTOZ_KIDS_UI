@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const previewUrl = "/";
+const previewUrl = "/ui-library";
 
 test("preview page shows every showcase", async ({ page }) => {
   await page.goto(previewUrl);

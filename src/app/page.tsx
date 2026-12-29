@@ -1,6 +1,6 @@
-import { KidsUiLibraryPreview } from "@/features/kids/preview/KidsUiLibraryPreview";
+import { KidsLandingPage } from "@/features/kids/landing/KidsLandingPage";
 
-/** Component preview page for the NEWTOZ Kids UI Component Library (LT008-D03). */
+/** Newtozkids.com landing page (LT008-D04). */
 export default function HomePage() {
-  return <KidsUiLibraryPreview />;
+  return <KidsLandingPage />;
 }
