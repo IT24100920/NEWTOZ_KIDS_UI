@@ -38,6 +38,53 @@
 }
 
 /*
+ * Short landscape screens (phones turned sideways). Used to make the header
+ * and Tozy hero compact so the activity cards still show on the first screen.
+ */
+@custom-variant kids-short (@media (orientation: landscape) and (max-height: 500px));
+
+/*
+ * Tozy motion (LT008-D05). Placeholder CSS animations until the Tozy Lottie
+ * files arrive. Gentle movement only: no flashing, no colour changes. Always
+ * used behind motion-safe:, so reduced-motion users see a still Tozy.
+ * - tozy-float: slow bob; plays a few times and then stops, so Tozy does not
+ *   keep pulling attention away from the cards.
+ * - tozy-hop: short hop-and-wiggle when the child taps Tozy.
+ */
+@theme {
+  --animate-tozy-float: tozy-float 3.5s ease-in-out 4;
+  --animate-tozy-hop: tozy-hop 650ms ease-out;
+
+  @keyframes tozy-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes tozy-hop {
+    0% {
+      transform: translateY(0) rotate(0deg);
+    }
+    30% {
+      transform: translateY(-16px) rotate(-6deg);
+    }
+    60% {
+      transform: translateY(0) rotate(4deg);
+    }
+    80% {
+      transform: translateY(-4px) rotate(-2deg);
+    }
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+  }
+}
+
+/*
  * Design tokens: copied from the NEWTOZ frontend (newtoz-frontend/src/app/globals.css).
  * Keep these in sync with the main app; do not add new brand colours here
  * until LT012 approves them.

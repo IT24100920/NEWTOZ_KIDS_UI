@@ -74,10 +74,12 @@ test("Parents area is behind a parent gate", async ({ page }) => {
 });
 
 for (const viewport of [
-  { name: "phone", width: 375, height: 812 },
-  { name: "tablet portrait", width: 768, height: 1024 },
-  { name: "tablet landscape", width: 1024, height: 768 },
-  { name: "desktop", width: 1440, height: 900 },
+  { name: "small phone", width: 320, height: 568, cols: 2, cardsOnFirstScreen: false },
+  { name: "phone", width: 375, height: 812, cols: 2, cardsOnFirstScreen: false },
+  { name: "phone landscape", width: 667, height: 375, cols: 5, cardsOnFirstScreen: true },
+  { name: "tablet portrait", width: 768, height: 1024, cols: 3, cardsOnFirstScreen: true },
+  { name: "tablet landscape", width: 1024, height: 768, cols: 5, cardsOnFirstScreen: true },
+  { name: "desktop", width: 1440, height: 900, cols: 5, cardsOnFirstScreen: true },
 ]) {
   test(`${viewport.name}: landing fits, no sideways scroll, 76px kids targets`, async ({ page }) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
@@ -90,18 +92,21 @@ for (const viewport of [
         .map((el) => ({ el, r: el.getBoundingClientRect() }))
         .filter(({ r }) => r.width > 0 && (r.width < 75.5 || r.height < 75.5))
         .map(({ el }) => el.getAttribute("aria-label") || el.textContent);
-      const cols = getComputedStyle(document.querySelector("ul[aria-label='Activities']")!).gridTemplateColumns.split(
-        " "
-      ).length;
+      const list = document.querySelector("ul[aria-label='Activities']")!;
       return {
         scrollWidth: document.documentElement.scrollWidth,
         clientWidth: document.documentElement.clientWidth,
         tooSmall,
-        cols,
+        cols: getComputedStyle(list).gridTemplateColumns.split(" ").length,
+        cardsBottom: list.lastElementChild!.getBoundingClientRect().bottom,
       };
     });
     expect(result.scrollWidth).toBeLessThanOrEqual(result.clientWidth);
     expect(result.tooSmall).toEqual([]);
-    expect(result.cols).toBe(viewport.width < 600 ? 2 : viewport.width < 1000 ? 3 : 5);
+    expect(result.cols).toBe(viewport.cols);
+    if (viewport.cardsOnFirstScreen) {
+      // Tozy and all five cards fit without scrolling.
+      expect(result.cardsBottom).toBeLessThanOrEqual(viewport.height);
+    }
   });
 }
