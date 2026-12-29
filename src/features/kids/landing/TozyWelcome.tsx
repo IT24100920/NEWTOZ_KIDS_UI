@@ -41,7 +41,7 @@ export function TozyWelcome({ title, subtitle, spokenText, size = "lg" }: TozyWe
         className={cn(
           "shrink-0 cursor-pointer rounded-[2rem] transition-transform duration-150 motion-reduce:transition-none",
           "motion-safe:active:scale-95 kids-focus:outline-4! kids-focus:outline-offset-4! kids-focus:outline-secondary-hover!",
-          size === "lg" ? "w-44 sm:w-56 kids-short:w-28" : "w-32 sm:w-40 kids-short:w-24"
+          size === "lg" ? "w-44 sm:w-56 kids-short:w-28" : "w-32 sm:w-40 kids-short:w-28"
         )}
       >
         <TozyMascot mood={mood} onCheerEnd={() => setMood("still")} priority />
