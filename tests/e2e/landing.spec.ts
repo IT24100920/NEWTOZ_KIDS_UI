@@ -30,9 +30,9 @@ test("header keeps Home top-left and a small Parents button top-right", async ({
 
 test("tapping a card opens its section page with a way back home", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("list", { name: "Activities" }).getByRole("link", { name: "Read" }).click();
-  await expect(page).toHaveURL(/\/read$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Read" })).toBeVisible();
+  await page.getByRole("list", { name: "Activities" }).getByRole("link", { name: "Play" }).click();
+  await expect(page).toHaveURL(/\/play$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Play" })).toBeVisible();
   await expect(page.getByText("Coming soon!")).toBeVisible();
 
   await page.getByRole("main").getByRole("link", { name: "Back home" }).click();
