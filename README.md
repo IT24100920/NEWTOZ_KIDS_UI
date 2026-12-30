@@ -42,7 +42,7 @@ Alternatively, set `TEST_BASE_URL` to this project's running server URL to test 
 | `/` | Landing page (LT008-D04): Tozy welcome and the Watch, Read, Play, Sing, Colour cards |
 | `/watch` | Watch page (LT008-D06): grid of shows (sample data until LT007 shares the episode data) |
 | `/watch/<episode>` | Episode player: no autoplay, no automatic next episode, captions, follows the sound toggle |
-| `/read` | Read page (LT008-D07): storybook library (sample stories until the real content is shared) |
+| `/read` | Read page (LT008-D07): storybook library with age filter (sample stories and age bands until the real content and LT012 age groups are shared) |
 | `/read/<book>` | Book cover page: title read aloud on tap, page count; the page-by-page reader comes in D08 |
 | `/play`, `/sing`, `/colour` | "Coming soon" placeholders until each section is built |
 | `/parents` | Parents area behind a parent gate (sound setting; time limit and language coming soon) |

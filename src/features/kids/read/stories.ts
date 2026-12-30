@@ -7,9 +7,9 @@
  * from the API) and keep the KidsStory shape, or map the API fields onto it.
  *
  * The pages are already here so the storybook reader (D08) can use them.
- * Age groups are not set yet (open item for LT012), so stories have no age
- * band and the library is not filtered.
  */
+import type { KidsAgeBand } from "@/shared/components/kids";
+
 export interface KidsStoryPage {
   /** One or two short sentences per page. */
   text: string;
@@ -28,14 +28,30 @@ export interface KidsStory {
   /** Cover picture. Without one, the cover shows `coverIcon`. */
   coverSrc?: string;
   coverIcon: KidsStoryCoverIcon;
+  /** Ids from STORY_AGE_BANDS that the book suits. */
+  ageBands: string[];
   pages: KidsStoryPage[];
 }
+
+/**
+ * SAMPLE AGE BANDS, to be confirmed by LT012. Same sample groups as the UI
+ * library preview (from the research report); the report lists the final
+ * age groups as an open question. "all" shows every book.
+ */
+export const ALL_AGES = "all";
+export const STORY_AGE_BANDS: KidsAgeBand[] = [
+  { id: ALL_AGES, label: "All", caption: "books", spokenLabel: "All books" },
+  { id: "2-3", label: "2–3", caption: "years", spokenLabel: "Ages 2 to 3" },
+  { id: "3-5", label: "3–5", caption: "years", spokenLabel: "Ages 3 to 5" },
+  { id: "6-8", label: "6–8", caption: "years", spokenLabel: "Ages 6 to 8" },
+];
 
 export const SAMPLE_STORIES: KidsStory[] = [
   {
     id: "tozy-finds-a-star",
     title: "Tozy Finds a Star",
     coverIcon: "star",
+    ageBands: ["2-3", "3-5"],
     pages: [
       { text: "Tozy looks up at the night sky." },
       { text: "One little star is shining bright." },
@@ -47,6 +63,7 @@ export const SAMPLE_STORIES: KidsStory[] = [
     id: "the-sleepy-moon",
     title: "The Sleepy Moon",
     coverIcon: "moon",
+    ageBands: ["2-3", "3-5"],
     pages: [
       { text: "The moon gives a big, sleepy yawn." },
       { text: "The owls say hoo. The frogs say ribbit." },
@@ -59,6 +76,7 @@ export const SAMPLE_STORIES: KidsStory[] = [
     id: "kittys-red-ball",
     title: "Kitty's Red Ball",
     coverIcon: "cat",
+    ageBands: ["2-3"],
     pages: [
       { text: "Kitty has a red ball." },
       { text: "Roll, roll, roll! Where did it go?" },
@@ -70,6 +88,7 @@ export const SAMPLE_STORIES: KidsStory[] = [
     id: "the-shape-hunt",
     title: "The Shape Hunt",
     coverIcon: "shapes",
+    ageBands: ["3-5", "6-8"],
     pages: [
       { text: "Let's find shapes at home!" },
       { text: "The clock is a circle." },
@@ -82,6 +101,7 @@ export const SAMPLE_STORIES: KidsStory[] = [
     id: "hello-sun",
     title: "Hello, Sun!",
     coverIcon: "sun",
+    ageBands: ["2-3", "3-5"],
     pages: [
       { text: "The sun wakes up and stretches." },
       { text: "Hello, flowers! Hello, birds!" },
@@ -93,6 +113,7 @@ export const SAMPLE_STORIES: KidsStory[] = [
     id: "little-fish-swims",
     title: "Little Fish Swims",
     coverIcon: "fish",
+    ageBands: ["3-5", "6-8"],
     pages: [
       { text: "Little Fish swims in the blue sea." },
       { text: "Swish to the left. Swish to the right." },
@@ -101,6 +122,10 @@ export const SAMPLE_STORIES: KidsStory[] = [
     ],
   },
 ];
+
+export function storiesForAge(ageBand: string): KidsStory[] {
+  return ageBand === ALL_AGES ? SAMPLE_STORIES : SAMPLE_STORIES.filter((story) => story.ageBands.includes(ageBand));
+}
 
 export function getStory(id: string): KidsStory | undefined {
   return SAMPLE_STORIES.find((story) => story.id === id);

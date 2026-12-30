@@ -1,16 +1,21 @@
 "use client";
 
-import { KidsActivityCard, KidsCardGrid } from "@/shared/components/kids";
+import * as React from "react";
+import { KidsActivityCard, KidsAgeBandNav, KidsCardGrid } from "@/shared/components/kids";
 import { KidsPageShell } from "@/features/kids/shell/KidsPageShell";
 import { TozyWelcome } from "@/features/kids/landing/TozyWelcome";
-import { SAMPLE_STORIES, formatPageCount } from "./stories";
+import { ALL_AGES, STORY_AGE_BANDS, formatPageCount, storiesForAge } from "./stories";
 import { STORY_COVER_ICONS } from "./storyCovers";
 
 /**
- * Read page (LT008-D07): the storybook library. A grid of big book cards;
- * tapping a card opens the book. Nothing is read aloud until the child taps.
+ * Read page (LT008-D07): the storybook library. Big age buttons filter the
+ * books; tapping a card opens the book. Nothing is read aloud until the
+ * child taps.
  */
 export function KidsReadPage() {
+  const [ageBand, setAgeBand] = React.useState(ALL_AGES);
+  const stories = storiesForAge(ageBand);
+
   return (
     <KidsPageShell>
       <div className="space-y-10 sm:space-y-12 kids-short:space-y-5">
@@ -23,9 +28,16 @@ export function KidsReadPage() {
           />
         </section>
 
-        <section aria-label="Choose a book">
+        <section aria-label="Choose a book" className="space-y-6 kids-short:space-y-4">
+          <KidsAgeBandNav
+            label="Books for ages"
+            bands={STORY_AGE_BANDS}
+            value={ageBand}
+            onChange={setAgeBand}
+            className="max-w-xl"
+          />
           <KidsCardGrid label="Books" maxColumns={4}>
-            {SAMPLE_STORIES.map((story) => {
+            {stories.map((story) => {
               const Icon = STORY_COVER_ICONS[story.coverIcon];
               return (
                 <KidsActivityCard

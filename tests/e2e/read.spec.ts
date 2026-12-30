@@ -18,6 +18,25 @@ test("Read page lists the books and a card opens its book", async ({ page }) => 
   await expect(page.getByRole("heading", { level: 1, name: "Tozy Finds a Star" })).toBeVisible();
 });
 
+test("the age buttons filter the books", async ({ page }) => {
+  await page.goto("/read");
+  const ages = page.getByRole("radiogroup", { name: "Books for ages" });
+  const books = page.getByRole("list", { name: "Books" }).getByRole("link");
+  await expect(ages.getByRole("radio", { name: "All books" })).toHaveAttribute("aria-checked", "true");
+  await expect(books).toHaveCount(6);
+
+  await ages.getByRole("radio", { name: "Ages 2 to 3" }).click();
+  await expect(ages.getByRole("radio", { name: "Ages 2 to 3" })).toHaveAttribute("aria-checked", "true");
+  await expect(books).toHaveCount(4);
+
+  await ages.getByRole("radio", { name: "Ages 6 to 8" }).click();
+  await expect(books).toHaveCount(2);
+  await expect(books.first()).toContainText("The Shape Hunt");
+
+  await ages.getByRole("radio", { name: "All books" }).click();
+  await expect(books).toHaveCount(6);
+});
+
 test("the landing page Read card opens the library", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("list", { name: "Activities" }).getByRole("link", { name: "Read" }).click();
@@ -78,18 +97,18 @@ for (const viewport of [
           .map((el) => ({ el, r: el.getBoundingClientRect() }))
           .filter(({ r }) => r.width > 0 && (r.width < 75.5 || r.height < 75.5))
           .map(({ el }) => el.getAttribute("aria-label") || el.textContent);
-        const firstCard = document.querySelector("main ul[aria-label='Books'] a")?.getBoundingClientRect();
+        // The first thing to choose (the age buttons, then the books) starts on the first screen.
+        const firstChoice = document.querySelector("main [role='radiogroup'] [role='radio']")?.getBoundingClientRect();
         return {
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           tooSmall,
-          firstCardTop: firstCard ? firstCard.top : null,
+          firstChoiceTop: firstChoice ? firstChoice.top : null,
         };
       });
       expect(result.overflow).toBeLessThanOrEqual(0);
       expect(result.tooSmall).toEqual([]);
-      if (result.firstCardTop !== null) {
-        // The first book starts on the first screen.
-        expect(result.firstCardTop).toBeLessThan(viewport.height);
+      if (result.firstChoiceTop !== null) {
+        expect(result.firstChoiceTop).toBeLessThan(viewport.height);
       }
     }
   });
