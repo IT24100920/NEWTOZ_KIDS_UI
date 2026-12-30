@@ -42,7 +42,7 @@ export function KidsReadPage() {
               return (
                 <KidsActivityCard
                   key={story.id}
-                  title={story.title}
+                  title={story.title.en}
                   icon={<Icon strokeWidth={2.4} />}
                   description={formatPageCount(story.pages.length)}
                   imageSrc={story.coverSrc}

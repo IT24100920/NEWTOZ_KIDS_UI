@@ -14,7 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: StoryPageProps): Promise<Metadata> {
   const story = getStory((await params).storyId);
-  return story ? { title: `${story.title} | Read` } : {};
+  return story ? { title: `${story.title.en} | Read` } : {};
 }
 
 export default async function StoryPage({ params }: StoryPageProps) {
