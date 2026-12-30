@@ -8,8 +8,8 @@ type SectionPageProps = { params: Promise<{ section: string }> };
 // Only the known sections exist; any other path is a 404.
 export const dynamicParams = false;
 
-// Sections with their own route folder (src/app/watch) are left out here.
-const BUILT_SECTIONS: KidsSectionId[] = ["watch"];
+// Sections with their own route folder (src/app/watch, src/app/read) are left out here.
+const BUILT_SECTIONS: KidsSectionId[] = ["watch", "read"];
 const PLACEHOLDER_SECTIONS = KIDS_SECTION_ORDER.filter((id) => !BUILT_SECTIONS.includes(id));
 
 export function generateStaticParams() {
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: SectionPageProps): Promise<Me
   return isSection(section) ? { title: KIDS_SECTIONS[section].label } : {};
 }
 
-/** Section pages (Read, Play, Sing, Colour): placeholders until each is built. */
+/** Section pages (Play, Sing, Colour): placeholders until each is built. */
 export default async function SectionPage({ params }: SectionPageProps) {
   const { section } = await params;
   if (!isSection(section)) notFound();

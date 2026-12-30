@@ -18,8 +18,13 @@ interface KidsAudioContextValue {
   muted: boolean;
   setMuted: (muted: boolean) => void;
   toggleMuted: () => void;
-  /** Speaks a short prompt. Only call this from a user interaction. */
-  speak: (text: string) => void;
+  /**
+   * Speaks a short prompt. Only call this from a user interaction.
+   * `lang` (BCP 47) overrides the provider language, e.g. "ta" for a Tamil story.
+   */
+  speak: (text: string, lang?: string) => void;
+  /** Stops anything being spoken (e.g. when the child turns the page). */
+  stopSpeaking: () => void;
   /** Plays a short, quiet tap sound. Only call this from a user interaction. */
   playTapCue: () => void;
   /** Speaks the most recent prompt again. */
@@ -34,6 +39,7 @@ const KidsAudioContext = React.createContext<KidsAudioContextValue>({
   setMuted: noop,
   toggleMuted: noop,
   speak: noop,
+  stopSpeaking: noop,
   playTapCue: noop,
   replay: noop,
 });
@@ -68,7 +74,7 @@ export interface KidsAudioProviderProps {
 export function KidsAudioProvider({ children, lang = "en" }: KidsAudioProviderProps) {
   const muted = React.useSyncExternalStore(subscribeMuted, readMuted, () => false);
   const audioContextRef = React.useRef<AudioContext | null>(null);
-  const lastPromptRef = React.useRef<string>("");
+  const lastPromptRef = React.useRef<{ text: string; lang?: string }>({ text: "" });
 
   const setMuted = React.useCallback((next: boolean) => {
     fallbackMuted = next;
@@ -86,14 +92,14 @@ export function KidsAudioProvider({ children, lang = "en" }: KidsAudioProviderPr
   const toggleMuted = React.useCallback(() => setMuted(!readMuted()), [setMuted]);
 
   const speakNow = React.useCallback(
-    (text: string) => {
+    (text: string, textLang?: string) => {
       if (readMuted() || !text || typeof window === "undefined" || !("speechSynthesis" in window)) {
         return;
       }
       const synth = window.speechSynthesis;
       synth.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = lang;
+      utterance.lang = textLang ?? lang;
       utterance.rate = 0.9;
       utterance.pitch = 1.1;
       synth.speak(utterance);
@@ -102,14 +108,21 @@ export function KidsAudioProvider({ children, lang = "en" }: KidsAudioProviderPr
   );
 
   const speak = React.useCallback(
-    (text: string) => {
-      lastPromptRef.current = text;
-      speakNow(text);
+    (text: string, textLang?: string) => {
+      lastPromptRef.current = { text, lang: textLang };
+      speakNow(text, textLang);
     },
     [speakNow]
   );
 
-  const replay = React.useCallback(() => speakNow(lastPromptRef.current), [speakNow]);
+  const stopSpeaking = React.useCallback(() => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  }, []);
+
+  const replay = React.useCallback(
+    () => speakNow(lastPromptRef.current.text, lastPromptRef.current.lang),
+    [speakNow]
+  );
 
   const playTapCue = React.useCallback(() => {
     if (readMuted() || typeof window === "undefined") return;
@@ -146,8 +159,8 @@ export function KidsAudioProvider({ children, lang = "en" }: KidsAudioProviderPr
   }, []);
 
   const value = React.useMemo<KidsAudioContextValue>(
-    () => ({ enabled: true, muted, setMuted, toggleMuted, speak, playTapCue, replay }),
-    [muted, setMuted, toggleMuted, speak, playTapCue, replay]
+    () => ({ enabled: true, muted, setMuted, toggleMuted, speak, stopSpeaking, playTapCue, replay }),
+    [muted, setMuted, toggleMuted, speak, stopSpeaking, playTapCue, replay]
   );
 
   return <KidsAudioContext.Provider value={value}>{children}</KidsAudioContext.Provider>;

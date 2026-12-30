@@ -85,6 +85,29 @@
 }
 
 /*
+ * Storybook page turn (LT008-D08): the new page slides in from the side the
+ * child is going to, and fades in. Short and calm; motion-safe only.
+ */
+@theme {
+  --animate-page-in-next: page-in-next 280ms ease-out;
+  --animate-page-in-previous: page-in-previous 280ms ease-out;
+
+  @keyframes page-in-next {
+    from {
+      opacity: 0;
+      transform: translateX(2.5rem);
+    }
+  }
+
+  @keyframes page-in-previous {
+    from {
+      opacity: 0;
+      transform: translateX(-2.5rem);
+    }
+  }
+}
+
+/*
  * Design tokens: copied from the NEWTOZ frontend (newtoz-frontend/src/app/globals.css).
  * Keep these in sync with the main app; do not add new brand colours here
  * until LT012 approves them.
